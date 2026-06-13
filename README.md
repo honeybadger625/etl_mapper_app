@@ -1,0 +1,1 @@
+This a Golang web application to create visualizations of ETL flows. These flows can be stored in the application in catalog system to be viewed.
