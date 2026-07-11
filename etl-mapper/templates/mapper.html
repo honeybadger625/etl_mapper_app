@@ -16,5 +16,53 @@
         <a href="/catalog">Catalog</a>
     </div>
         <p>Create your map here!</p>
+        <form id="uploadForm" method="post" enctype="multipart/form-data" action="/upload">
+            <div class="upload-group">
+                <label class="upload-button" for="file">Choose and Upload CSV</label>
+                <input type="file" id="file" name="file" accept=".csv,text/csv" />
+            </div>
+        </form>
+        <script>
+            (function() {
+                var form = document.getElementById('uploadForm');
+                var input = document.getElementById('file');
+                if (!form || !input) return;
+
+                form.addEventListener('submit', function(event) {
+                    event.preventDefault();
+
+                    if (!input.files || !input.files.length) {
+                        return;
+                    }
+
+                    var formData = new FormData(form);
+
+                    fetch('/upload', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(function(response) {
+                        if (!response.ok) {
+                            throw new Error('Upload failed');
+                        }
+                        return response.text();
+                    })
+                    .then(function(text) {
+                        console.log(text);
+                        alert('File uploaded successfully.');
+                    })
+                    .catch(function(error) {
+                        console.error(error);
+                        alert('Upload error: ' + error.message);
+                    });
+                });
+
+                input.addEventListener('change', function() {
+                    if (this.files && this.files.length) {
+                        form.requestSubmit();
+                    }
+                });
+            })();
+        </script>
     </body>
 </html>
