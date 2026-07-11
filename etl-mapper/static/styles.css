@@ -47,3 +47,32 @@ p {
   background-color: #ddc700;
   color: white;
 }
+
+/* Styling the upload button on the Mapper page */
+.upload-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.upload-button {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: #ddc700;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.upload-button:hover {
+  background-color: #c0ab00;
+  transform: translateY(-1px);
+}
+
+input[type="file"] {
+  display: none;
+}
