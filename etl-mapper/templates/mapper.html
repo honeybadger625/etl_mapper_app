@@ -22,6 +22,21 @@
                 <input type="file" id="file" name="file" accept=".csv,text/csv" />
             </div>
         </form>
+        <div class="flow-list">
+            {{if .Views}}
+                {{range .Views}}
+                    <div class="flow-card">
+                        <p><strong>Source:</strong> {{.SourceType}}</p>
+                        <p><strong>Ingestion:</strong> {{.IngestionType}}</p>
+                        <p><strong>Transformation:</strong> {{.Transformation}}</p>
+                        <p><strong>Storage:</strong> {{.StorageType}}</p>
+                        <p><strong>Consume:</strong> {{.ConsumeType}}</p>
+                    </div>
+                {{end}}
+            {{else}}
+                <p>No ETL rows to display yet.</p>
+            {{end}}
+        </div>
         <script>
             (function() {
                 var form = document.getElementById('uploadForm');
@@ -49,7 +64,7 @@
                     })
                     .then(function(text) {
                         console.log(text);
-                        alert('File uploaded successfully.');
+                        window.location.href = '/mapper';
                     })
                     .catch(function(error) {
                         console.error(error);
